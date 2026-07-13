@@ -1,0 +1,109 @@
+{
+  "hit_rate": 0.8571428571428571,
+  "top_k": 2,
+  "results": [
+    {
+      "id": "Q1",
+      "type": "in_scope",
+      "question": "How many days per week can an eligible employee work remotely?",
+      "retrieved_node_count": 2,
+      "top_score": 0.795755027147719,
+      "hit": true,
+      "found_phrases": [
+        "3 days per week"
+      ],
+      "missing_phrases": []
+    },
+    {
+      "id": "Q2",
+      "type": "in_scope",
+      "question": "How many days of employment must someone complete before they are eligible for remote work?",
+      "retrieved_node_count": 2,
+      "top_score": 0.7729040652765633,
+      "hit": true,
+      "found_phrases": [
+        "90 days"
+      ],
+      "missing_phrases": []
+    },
+    {
+      "id": "Q3",
+      "type": "in_scope",
+      "question": "What core hours must remote employees be reachable during?",
+      "retrieved_node_count": 2,
+      "top_score": 0.8497910496530942,
+      "hit": true,
+      "found_phrases": [
+        "10:00",
+        "15:00"
+      ],
+      "missing_phrases": []
+    },
+    {
+      "id": "Q4",
+      "type": "in_scope",
+      "question": "How much is the one-time equipment stipend and within how many days must it be claimed?",
+      "retrieved_node_count": 2,
+      "top_score": 0.7793295434099549,
+      "hit": true,
+      "found_phrases": [
+        "500 USD",
+        "60 days"
+      ],
+      "missing_phrases": []
+    },
+    {
+      "id": "Q5",
+      "type": "in_scope",
+      "question": "Are contractors eligible for remote work under this policy?",
+      "retrieved_node_count": 2,
+      "top_score": 0.7656422406401922,
+      "hit": true,
+      "found_phrases": [
+        "Contractors and interns are not eligible"
+      ],
+      "missing_phrases": []
+    },
+    {
+      "id": "Q6",
+      "type": "in_scope",
+      "question": "What security measure is required before accessing internal systems remotely?",
+      "retrieved_node_count": 2,
+      "top_score": 0.725073157346764,
+      "hit": true,
+      "found_phrases": [
+        "company VPN",
+        "full-disk encryption"
+      ],
+      "missing_phrases": []
+    },
+    {
+      "id": "Q7",
+      "type": "in_scope",
+      "question": "When is this policy next scheduled to be reviewed?",
+      "retrieved_node_count": 2,
+      "top_score": 0.5814651995197935,
+      "hit": false,
+      "found_phrases": [],
+      "missing_phrases": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "Q_OOS1",
+      "type": "out_of_scope",
+      "question": "What is Acme Corp's parental leave policy?",
+      "retrieved_node_count": 2,
+      "top_score": 0.7135749359906242,
+      "retrieved_preview": "Acme Corp Remote Work Policy (Effective 2026-01-01) 1. Eligibility Full-time employees who have completed 90 days of employment are eligible to work remotely up to 3 days per week. Contractors and interns are not eligible for remote work under this policy. Managers may deny a remote work request if "
+    },
+    {
+      "id": "Q_OOS2",
+      "type": "out_of_scope",
+      "question": "Who is Acme Corp's current CEO?",
+      "retrieved_node_count": 2,
+      "top_score": 0.5657214335299254,
+      "retrieved_preview": "3. Equipment Stipend Acme Corp provides a one-time equipment stipend of 500 USD for remote employees to purchase a desk, chair, or monitor. The stipend must be claimed within 60 days of a role becoming remote-eligible, via the Finance portal. Receipts must be submitted in PDF or JPEG format; reimbur"
+    }
+  ]
+}

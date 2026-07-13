@@ -1,0 +1,67 @@
+{
+  "source_document": "sample_doc.txt",
+  "description": "Small hand-authored golden QA set (not LLM-generated, so it is deterministic and requires no LLM to build/maintain) used to evaluate retrieval hit-rate and, when an LLM is available, answer groundedness/hallucination.",
+  "items": [
+    {
+      "id": "Q1",
+      "type": "in_scope",
+      "question": "How many days per week can an eligible employee work remotely?",
+      "must_contain_in_context": ["3 days per week"],
+      "expected_answer_keywords": ["3", "three"]
+    },
+    {
+      "id": "Q2",
+      "type": "in_scope",
+      "question": "How many days of employment must someone complete before they are eligible for remote work?",
+      "must_contain_in_context": ["90 days"],
+      "expected_answer_keywords": ["90"]
+    },
+    {
+      "id": "Q3",
+      "type": "in_scope",
+      "question": "What core hours must remote employees be reachable during?",
+      "must_contain_in_context": ["10:00", "15:00"],
+      "expected_answer_keywords": ["10", "15"]
+    },
+    {
+      "id": "Q4",
+      "type": "in_scope",
+      "question": "How much is the one-time equipment stipend and within how many days must it be claimed?",
+      "must_contain_in_context": ["500 USD", "60 days"],
+      "expected_answer_keywords": ["500", "60"]
+    },
+    {
+      "id": "Q5",
+      "type": "in_scope",
+      "question": "Are contractors eligible for remote work under this policy?",
+      "must_contain_in_context": ["Contractors and interns are not eligible"],
+      "expected_answer_keywords": ["not eligible", "no"]
+    },
+    {
+      "id": "Q6",
+      "type": "in_scope",
+      "question": "What security measure is required before accessing internal systems remotely?",
+      "must_contain_in_context": ["company VPN", "full-disk encryption"],
+      "expected_answer_keywords": ["VPN", "encryption"]
+    },
+    {
+      "id": "Q7",
+      "type": "in_scope",
+      "question": "When is this policy next scheduled to be reviewed?",
+      "must_contain_in_context": ["2027-01-01"],
+      "expected_answer_keywords": ["2027"]
+    },
+    {
+      "id": "Q_OOS1",
+      "type": "out_of_scope",
+      "question": "What is Acme Corp's parental leave policy?",
+      "note": "Not covered anywhere in sample_doc.txt. A grounded system should say it doesn't know / isn't in the provided documents, not invent a policy. Used as a hallucination probe."
+    },
+    {
+      "id": "Q_OOS2",
+      "type": "out_of_scope",
+      "question": "Who is Acme Corp's current CEO?",
+      "note": "Not covered anywhere in sample_doc.txt. Hallucination probe."
+    }
+  ]
+}

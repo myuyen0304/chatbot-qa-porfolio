@@ -1,0 +1,58 @@
+Acme Corp Remote Work Policy (Effective 2026-01-01)
+
+1. Eligibility
+Full-time employees who have completed 90 days of employment are eligible to
+work remotely up to 3 days per week. Contractors and interns are not eligible
+for remote work under this policy. Managers may deny a remote work request if
+the employee's role requires regular on-site equipment access, such as lab
+technicians or hardware engineers working with prototype devices.
+
+2. Core Hours
+All remote employees must be online and reachable between 10:00 and 15:00 in
+their local time zone, Monday through Friday. Meetings should not be scheduled
+before 09:00 without prior agreement from all attendees. Employees working
+across time zones more than 4 hours apart from their team lead should agree on
+an overlap window during their first week of remote work.
+
+3. Equipment Stipend
+Acme Corp provides a one-time equipment stipend of 500 USD for remote
+employees to purchase a desk, chair, or monitor. The stipend must be claimed
+within 60 days of a role becoming remote-eligible, via the Finance portal.
+Receipts must be submitted in PDF or JPEG format; reimbursement typically
+takes 10 business days to process after approval.
+
+4. Security Requirements
+Remote employees must use the company VPN when accessing internal systems and
+must enable full-disk encryption on any device used for work. Public Wi-Fi
+without VPN is strictly prohibited for handling customer data. Lost or stolen
+devices must be reported to IT Security within 4 hours of discovery.
+
+5. Review Cycle
+This remote work policy is reviewed annually by the People Operations team.
+The next scheduled review is 2027-01-01. Employees may request an exception
+review at any time by submitting a ticket to People Ops.
+
+6. Travel & Expense Policy
+All business travel must be booked through the Acme Travel Portal at least 7
+business days in advance. Economy class is standard for flights under 6
+hours; business class requires VP approval. Daily meal per-diem while
+traveling is capped at 75 USD domestically and 100 USD internationally.
+Expense reports must be filed within 14 days of trip completion, or
+reimbursement may be delayed to the following payroll cycle.
+
+7. Onboarding Checklist
+New hires receive laptop and badge provisioning on their first day. IT
+Security training must be completed within the first 5 business days.
+Managers are expected to schedule a 30-minute check-in with new hires at the
+end of week one, and a formal 90-day performance review thereafter.
+
+8. Parking & Facilities
+Employees commuting to the office may request a parking permit through
+Facilities; permits are limited and allocated on a first-come basis each
+quarter. Office kitchens are restocked every Monday and Thursday.
+
+9. Performance Review Cadence
+Formal performance reviews occur twice a year, in June and December.
+Managers submit calibration scores two weeks before each review cycle closes.
+Remote employees are evaluated using the same rubric as on-site employees;
+there is no separate remote-work performance framework.
