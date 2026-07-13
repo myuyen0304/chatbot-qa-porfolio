@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "rag-chatbot - Ollama API",
+    "_postman_id": "b6e2a1b0-3f1a-4a9d-9c1b-rag-chatbot-ollama",
+    "description": "API-level test collection for the Ollama endpoints that rag_chatbot talks to directly (rag_chatbot/core/model/model.py: check_model_exist -> GET /api/tags, pull -> POST /api/pull; and the LLM call path used by llama-index-llms-ollama -> POST /api/chat). Testing at this layer isolates backend/API bugs from Gradio UI bugs (see BUG-02: unhandled ConnectionError when this API is unreachable).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:11434", "type": "string" },
+    { "key": "test_model", "value": "llama3.1:8b-instruct-q8_0", "type": "string" },
+    { "key": "unreachable_url", "value": "http://localhost:19999", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Model Management",
+      "item": [
+        {
+          "name": "List local models (GET /api/tags)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/tags", "host": ["{{base_url}}"], "path": ["api", "tags"] },
+            "description": "Mirrors LocalRAGModel.check_model_exist(). App logic reads data['models'] as a list of {name: ...} and checks membership."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has a models array (or null)', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('models');",
+                  "});",
+                  "",
+                  "pm.test('BUG regression check: app code assumes data[\"models\"] is a list of dicts with a \"name\" key', function () {",
+                  "    const json = pm.response.json();",
+                  "    if (json.models && json.models.length > 0) {",
+                  "        pm.expect(json.models[0]).to.have.property('name');",
+                  "    } else {",
+                  "        console.log('NOTE: model.py checks `if data[\"models\"] is None`, but a real empty Ollama instance returns `\"models\": []`, not null - that branch of check_model_exist is effectively dead code. Verify.');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pull a model (POST /api/pull)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{test_model}}\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/pull", "host": ["{{base_url}}"], "path": ["api", "pull"] },
+            "description": "Mirrors LocalRAGModel.pull(). Response is newline-delimited JSON (streaming). UI code (ui.py _pull_model) reads response.iter_lines() and expects each line to be valid JSON with 'completed'/'total' keys for progress, or a 'status' key otherwise."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 for a valid model name', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Body is non-empty (streaming NDJSON)', function () {",
+                  "    pm.expect(pm.response.text().length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pull a NON-EXISTENT model (negative)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"this-model-definitely-does-not-exist:latest\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/pull", "host": ["{{base_url}}"], "path": ["api", "pull"] },
+            "description": "ui.py._pull_model() only checks `response.status_code == 200` to decide success/fail. Verify what Ollama actually returns for an unknown model tag - if it's a 200 with an error payload in the stream body instead of a non-200 status, the app's success/fail branching in _pull_model is broken."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Document actual status code for unknown model', function () {",
+                  "    console.log('Actual status:', pm.response.code);",
+                  "    console.log('Actual body:', pm.response.text());",
+                  "});",
+                  "",
+                  "pm.test('If status is 200 despite invalid model, flag as app-logic risk', function () {",
+                  "    if (pm.response.code === 200) {",
+                  "        console.warn('RISK: app treats any 200 as pull-success (ui.py checks only status_code==200). If Ollama returns 200 with an error in the streamed body for bad model names, users get a false \"Pulling model completed!\" message.');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Show model info (POST /api/show)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"{{test_model}}\"\n}" },
+            "url": { "raw": "{{base_url}}/api/show", "host": ["{{base_url}}"], "path": ["api", "show"] },
+            "description": "Not currently called by rag_chatbot, but useful for QA to independently verify a model exists/its parameters, decoupled from the app's own (unhandled-exception-prone) check_model_exist logic."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chat / Generate",
+      "item": [
+        {
+          "name": "Chat completion (POST /api/chat) - non-streaming",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"{{test_model}}\",\n  \"messages\": [\n    { \"role\": \"system\", \"content\": \"You are a helpful assistant.\" },\n    { \"role\": \"user\", \"content\": \"Say OK if you can read this.\" }\n  ],\n  \"stream\": false\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/chat", "host": ["{{base_url}}"], "path": ["api", "chat"] },
+            "description": "This is the endpoint llama-index-llms-ollama calls under the hood for LocalRAGModel.set()'s Ollama LLM. Useful to isolate 'model is broken/slow/wrong answer' from 'Gradio/pipeline layer bug'."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Response has message.content', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.nested.property('message.content');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative / Reliability (BUG-02)",
+      "item": [
+        {
+          "name": "List models against an unreachable host",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{unreachable_url}}/api/tags", "host": ["{{unreachable_url}}"], "path": ["api", "tags"] },
+            "description": "Simulates 'Ollama not running' (this dev machine's actual state - Ollama isn't installed). Documents the raw transport failure that the Python app currently lets propagate unhandled out of the Gradio callback (see BUG-02 and qa/bug-reports/repro/bug02_unhandled_ollama_connection_error.py)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request fails at the transport level (no response) - expected for this negative case', function () {",
+                  "    pm.expect(pm.response).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
