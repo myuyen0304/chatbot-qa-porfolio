@@ -1,4 +1,4 @@
-# BUG-03 — `_filter_text` silently deletes all non-Latin/non-Vietnamese content during ingestion
+# BUG-02 — `_filter_text` silently deletes all non-Latin/non-Vietnamese content during ingestion
 
 - **Status**: Open
 - **Severity**: Critical (silent data loss → retrieval/answers for affected
@@ -6,7 +6,7 @@
 - **Priority**: P0
 - **Component**: `rag_chatbot/core/ingestion/ingestion.py` (`_filter_text`)
 - **Found by**: Code review + isolated repro script
-  (`qa/bug-reports/repro/bug03_filter_text_strips_non_latin.py`)
+  (`qa/bug-reports/repro/bug02_filter_text_strips_non_latin.py`)
 
 ## Summary
 
@@ -25,7 +25,7 @@ emoji** — is removed, with no logging, warning, or fallback.
 
 Run:
 ```
-python qa/bug-reports/repro/bug03_filter_text_strips_non_latin.py
+python qa/bug-reports/repro/bug02_filter_text_strips_non_latin.py
 ```
 
 Sample results (`filter_text(...)` applied to one sentence per language):

@@ -1,6 +1,6 @@
 
 """
-Repro for BUG-02: no error handling around Ollama HTTP calls.
+Repro for BUG-01: no error handling around Ollama HTTP calls.
 
 Source: rag_chatbot/core/model/model.py, LocalRAGModel.check_model_exist()
     data = requests.get(f"http://{host}:{setting.ollama.port}/api/tags").json()

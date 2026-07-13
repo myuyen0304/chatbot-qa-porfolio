@@ -1,7 +1,9 @@
-# BUG-07 — Uploading a `.csv` file (an explicitly advertised file type) crashes ingestion
+# BUG-06 — Uploading a `.csv` file (an explicitly advertised file type) crashes ingestion
 
 - **Status**: Open — confirmed by direct repro against the real `fitz` (PyMuPDF)
   dependency used by the app
+- **Verified live**: 2026-07-13, by Uyen — see "Live Verification" section
+  below
 - **Severity**: High (advertised feature is completely broken, unhandled crash)
 - **Priority**: P1
 - **Component**: `rag_chatbot/core/ingestion/ingestion.py` (`store_nodes`),
@@ -63,6 +65,25 @@ Either:
 Any `.csv` upload crashes ingestion with an unhandled `fitz.FileDataError`,
 surfaced to the user as a raw error instead of a graceful message — despite
 the UI inviting exactly this file type.
+
+## Live Verification (2026-07-13)
+
+Uploaded a real `sample.csv` through the running app's "Add Documents"
+widget. Got an unhandled traceback matching the exact call chain predicted
+above:
+
+```
+ui.py:214, in _processing_document
+    self._pipeline.store_nodes(input_files=document)
+pipeline.py:89, in store_nodes
+    self._ingestion.store_nodes(input_files=input_files)
+ingestion.py:55, in store_nodes
+    document = fitz.open(input_file)
+pymupdf.FileDataError: Failed to open file '...\sample.csv'.
+```
+
+Confirms the crash reproduces through the real UI upload path, not just the
+isolated `fitz.open()` repro command.
 
 ## Suggested Fix
 

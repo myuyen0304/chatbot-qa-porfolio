@@ -1,5 +1,5 @@
 """
-Isolated, environment-independent repro for BUG-05.
+Isolated, environment-independent repro for BUG-04.
 
 Note: this machine's Ollama installation state changed partway through this
 QA pass (another concurrent process on this machine installed/started

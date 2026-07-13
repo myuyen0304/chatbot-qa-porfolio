@@ -1,4 +1,4 @@
-# BUG-06 — Backend pipeline state is a single global singleton, not scoped per browser session/user
+# BUG-05 — Backend pipeline state is a single global singleton, not scoped per browser session/user
 
 - **Status**: Open — **found via Playwright automation** (test-order-dependent
   flakiness led to the discovery), then confirmed via code review

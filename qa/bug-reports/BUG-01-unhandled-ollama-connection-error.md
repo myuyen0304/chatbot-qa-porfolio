@@ -1,11 +1,11 @@
-# BUG-02 — Unreachable Ollama server crashes UI callbacks with an unhandled exception
+# BUG-01 — Unreachable Ollama server crashes UI callbacks with an unhandled exception
 
 - **Status**: Open
 - **Severity**: High (breaks core "choose model" flow with no actionable message)
 - **Priority**: P1
 - **Component**: `rag_chatbot/core/model/model.py`, `rag_chatbot/pipeline.py`, `rag_chatbot/ui/ui.py`
 - **Found by**: Code review + isolated repro script
-  (`qa/bug-reports/repro/bug02_unhandled_ollama_connection_error.py`)
+  (`qa/bug-reports/repro/bug01_unhandled_ollama_connection_error.py`)
 - **Environment**: Any environment where the Ollama server at
   `http://{host}:11434` is not reachable (e.g. Ollama not installed, service
   crashed, wrong `--host` passed, firewall blocking the port). This dev
@@ -46,7 +46,7 @@ outbound Ollama call in the file.
 
 Minimal repro (no app needed) — run:
 ```
-python qa/bug-reports/repro/bug02_unhandled_ollama_connection_error.py
+uv run python qa/bug-reports/repro/bug01_unhandled_ollama_connection_error.py
 ```
 Confirms `requests.get(...)` raises `requests.exceptions.ConnectionError`
 with nothing catching it anywhere in the call chain.

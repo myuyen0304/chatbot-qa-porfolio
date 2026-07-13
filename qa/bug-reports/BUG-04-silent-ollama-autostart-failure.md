@@ -1,4 +1,4 @@
-# BUG-05 — App silently continues if auto-starting `ollama serve` fails (e.g. Ollama not installed)
+# BUG-04 — App silently continues if auto-starting `ollama serve` fails (e.g. Ollama not installed)
 
 - **Status**: Open — **confirmed by actually running the app**, not just code review
 - **Severity**: Critical (root cause of a broken first-run experience with zero
@@ -55,7 +55,7 @@ wrong.
 **Environment-drift note**: partway through this QA pass, Ollama became
 installed on this machine (a separate, concurrent process was observed
 modifying this same working tree to add GLM cloud-model support — see
-`qa/README.md`). `qa/bug-reports/repro/bug05_ollama_autostart_isolated.py`
+`qa/README.md`). `qa/bug-reports/repro/bug04_ollama_autostart_isolated.py`
 was written to reproduce this deterministically regardless of host state (it
 strips any `ollama`-named directory from `PATH` for the subprocess call
 only), but on a second pass it no longer reproduced — Windows resolved
@@ -83,7 +83,7 @@ Install Ollama or start it manually, then reload."`
   unrelated background thread — easy to miss, especially once the console
   fills with subsequent (unrelated) HuggingFace download logs.
 - The app happily proceeds to serve the Gradio UI on port 7860.
-- Every subsequent model-related action then fails with **BUG-02**'s
+- Every subsequent model-related action then fails with **BUG-01**'s
   unhandled `ConnectionError`, with no link back to the real root cause (this
   startup failure). A user would have no idea *why* the app is broken.
 - This is a very plausible real-world first-run scenario: anyone who installs

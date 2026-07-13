@@ -1,5 +1,5 @@
 """
-Repro for BUG-03: _filter_text silently strips non-Latin/non-Vietnamese text
+Repro for BUG-02: _filter_text silently strips non-Latin/non-Vietnamese text
 during ingestion, corrupting content for any other language.
 
 Source: rag_chatbot/core/ingestion/ingestion.py, LocalDataIngestion._filter_text()

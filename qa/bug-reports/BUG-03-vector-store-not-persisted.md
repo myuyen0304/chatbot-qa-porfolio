@@ -1,4 +1,4 @@
-# BUG-04 — `LocalVectorStore` is an unfinished stub; no document persistence despite Chroma being configured/advertised
+# BUG-03 — `LocalVectorStore` is an unfinished stub; no document persistence despite Chroma being configured/advertised
 
 - **Status**: Open
 - **Severity**: Medium (functional gap — contradicts config surface & deps,
@@ -7,6 +7,8 @@
 - **Component**: `rag_chatbot/core/vector_store/vector_store.py`
 - **Found by**: Code review (static — confirmed via grep, no repro script
   needed since the evidence is the source itself)
+- **Verified live**: 2026-07-13, by Uyen — see "Live Verification" section
+  below
 
 ## Summary
 
@@ -62,6 +64,24 @@ All ingested nodes live only in `LocalDataIngestion._node_store`, an in-memory
 Python dict on the running process. Restarting the app loses all uploaded
 documents and embeddings — the user must re-upload and re-embed everything.
 `data/chroma` is never written to.
+
+## Live Verification (2026-07-13)
+
+Reproduced the functional repro end-to-end against the running app:
+
+1. Uploaded `rag-paper.pdf`, waited for ingestion/embedding to finish, then
+   asked "hello bạn có thể đọc document ko" — got a response citing real
+   paper content (specific citation numbers `[64]`–`[180]`, correct topic
+   list), confirming ingestion worked before restart.
+2. Stopped the app (`Ctrl+C`) and relaunched it (no re-upload).
+3. Asked the exact same question again. Two signals confirmed the bug:
+   - Had to re-select the model — the "choose a model first" prompt
+     reappeared, showing `_model_name` didn't survive the restart either.
+   - The chat response was generic ("I can read TXT/PDF/PPT/XLS files,
+     upload something and I'll summarize it...") instead of referencing
+     `rag-paper.pdf`'s content — confirming the ingested document/nodes did
+     not survive the restart, even though the file name was still visible
+     in the (client-side only) upload widget.
 
 ## Suggested Fix
 
