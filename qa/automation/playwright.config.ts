@@ -6,9 +6,9 @@ export default defineConfig({
   fullyParallel: false,
   // workers=1: the app under test keeps its state (selected model, ingested
   // docs, chat memory) in a single process-wide singleton, not scoped per
-  // browser session (see qa/bug-reports/BUG-06-global-shared-pipeline-state.md).
+  // browser session (see qa/bug-reports/BUG-05-global-shared-pipeline-state.md).
   // Running spec files in parallel workers would make tests flaky purely
-  // because of that bug, not because of the tests. Revisit once BUG-06 is fixed.
+  // because of that bug, not because of the tests. Revisit once BUG-05 is fixed.
   workers: 1,
   reporter: [["list"]],
   use: {

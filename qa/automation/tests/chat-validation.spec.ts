@@ -6,15 +6,15 @@ import { test, expect } from "@playwright/test";
  * without a live Ollama server - matches TC-020 and TC-021 in
  * qa/test-cases/test-cases.csv.
  *
- * Ordering note (see BUG-06): "selected model" is global server-side state,
+ * Ordering note (see BUG-05): "selected model" is global server-side state,
  * NOT scoped to a browser session/page. Each `test()` below gets a fresh
  * Playwright page (no cookies/storage), but that does NOT isolate it from
  * other tests' effect on the shared backend pipeline. TC-020 (asserts no
  * model is selected) is therefore ordered deliberately BEFORE TC-021 (which
  * selects a model) and this file runs serially, non-parallel - reordering it
- * or parallelizing would make TC-020 flaky purely due to BUG-06, not a
+ * or parallelizing would make TC-020 flaky purely due to BUG-05, not a
  * defect in TC-020 itself. This ordering dependency is itself evidence for
- * BUG-06 and should be removed once session isolation is fixed.
+ * BUG-05 and should be removed once session isolation is fixed.
  */
 test.describe.configure({ mode: "serial" });
 

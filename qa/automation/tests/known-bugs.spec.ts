@@ -13,12 +13,12 @@ import { test, expect } from "@playwright/test";
  * these against an environment where Ollama IS running, skip this file or
  * point --host at a port nothing is listening on.
  *
- * File naming note (see BUG-06): this test selects a model, which - because
+ * File naming note (see BUG-05): this test selects a model, which - because
  * app state is a global singleton, not per-session - leaks into any test
  * that later assumes "no model selected". It's named `known-bugs` (not
  * `bug-regression`) specifically so it alphabetically sorts AFTER
  * chat-validation.spec.ts (workers=1, serial), avoiding a self-inflicted
- * repeat of the exact cross-file pollution that originally surfaced BUG-06.
+ * repeat of the exact cross-file pollution that originally surfaced BUG-05.
  */
 
 test.beforeEach(async ({ page }) => {
@@ -27,9 +27,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test(
-  "BUG-02: choosing a model while Ollama is unreachable should show a graceful warning, not hang/crash silently",
+  "BUG-01: choosing a model while Ollama is unreachable should show a graceful warning, not hang/crash silently",
   async ({ page }) => {
-    test.fail(true, "See qa/bug-reports/BUG-02-unhandled-ollama-connection-error.md - no error handling exists yet");
+    test.fail(true, "See qa/bug-reports/BUG-01-unhandled-ollama-connection-error.md - no error handling exists yet");
 
     const modelBox = page.getByLabel("Choose Model:");
     await modelBox.click();
