@@ -2,7 +2,7 @@
   "info": {
     "name": "rag-chatbot - Ollama API",
     "_postman_id": "b6e2a1b0-3f1a-4a9d-9c1b-rag-chatbot-ollama",
-    "description": "API-level test collection for the Ollama endpoints that rag_chatbot talks to directly (rag_chatbot/core/model/model.py: check_model_exist -> GET /api/tags, pull -> POST /api/pull; and the LLM call path used by llama-index-llms-ollama -> POST /api/chat). Testing at this layer isolates backend/API bugs from Gradio UI bugs (see BUG-02: unhandled ConnectionError when this API is unreachable).",
+    "description": "API-level test collection for the Ollama endpoints that rag_chatbot talks to directly (rag_chatbot/core/model/model.py: check_model_exist -> GET /api/tags, pull -> POST /api/pull; and the LLM call path used by llama-index-llms-ollama -> POST /api/chat). Testing at this layer isolates backend/API bugs from Gradio UI bugs (see BUG-01: unhandled ConnectionError when this API is unreachable).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "Negative / Reliability (BUG-02)",
+      "name": "Negative / Reliability (BUG-01)",
       "item": [
         {
           "name": "List models against an unreachable host",
@@ -169,7 +169,7 @@
             "method": "GET",
             "header": [],
             "url": { "raw": "{{unreachable_url}}/api/tags", "host": ["{{unreachable_url}}"], "path": ["api", "tags"] },
-            "description": "Simulates 'Ollama not running' (this dev machine's actual state - Ollama isn't installed). Documents the raw transport failure that the Python app currently lets propagate unhandled out of the Gradio callback (see BUG-02 and qa/bug-reports/repro/bug02_unhandled_ollama_connection_error.py)."
+            "description": "Simulates 'Ollama not running' (this dev machine's actual state - Ollama isn't installed). Documents the raw transport failure that the Python app currently lets propagate unhandled out of the Gradio callback (see BUG-01 and qa/bug-reports/repro/bug01_unhandled_ollama_connection_error.py)."
           },
           "event": [
             {
