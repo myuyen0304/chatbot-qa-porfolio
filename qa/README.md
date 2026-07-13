@@ -12,7 +12,7 @@ not just written from reading source.
 |---|---|
 | [`test-plan/`](test-plan/test-plan.md) | Scope, test types, environment, risk areas |
 | [`test-cases/`](test-cases/test-cases.csv) | 35 manual test cases (functional/negative/regression/exploratory) |
-| [`bug-reports/`](bug-reports/) | 6 real bugs, each with a runnable repro (script or documented live-app run) |
+| [`bug-reports/`](bug-reports/) | 7 real bugs, each with a runnable repro (script or documented live-app run) |
 | [`postman/`](postman/) | Postman collection for the Ollama API surface the app depends on |
 | [`automation/`](automation/) | Playwright suite — 10 tests, run and passing against the live app |
 | [`ai-eval/`](ai-eval/) | RAG-specific eval: retrieval hit-rate (run, real result) + prompt-regression harness (written, ready to run) |
@@ -21,17 +21,18 @@ not just written from reading source.
 
 | ID | Summary | How verified |
 |---|---|---|
-| [BUG-03](bug-reports/BUG-03-non-latin-text-stripped.md) | Ingestion regex silently deletes all CJK/Cyrillic/Thai text | Repro script |
-| [BUG-05](bug-reports/BUG-05-silent-ollama-autostart-failure.md) | Silent failure auto-starting `ollama serve` when the binary is missing | **Live app run** |
-| [BUG-06](bug-reports/BUG-06-global-shared-pipeline-state.md) | Backend state is a global singleton, not per browser session | **Found via Playwright flakiness**, confirmed live |
-| [BUG-02](bug-reports/BUG-02-unhandled-ollama-connection-error.md) | Unreachable Ollama crashes UI callbacks (no try/except) | Repro script |
-| [BUG-07](bug-reports/BUG-07-csv-upload-crashes-ingestion.md) | `.csv` upload (an advertised file type) crashes ingestion | Repro against real `fitz` |
-| [BUG-04](bug-reports/BUG-04-vector-store-not-persisted.md) | `LocalVectorStore`/Chroma config is dead code — no persistence | Static (grep-confirmed dead code) |
+| [BUG-02](bug-reports/BUG-02-non-latin-text-stripped.md) | Ingestion regex silently deletes all CJK/Cyrillic/Thai text | Repro script |
+| [BUG-04](bug-reports/BUG-04-silent-ollama-autostart-failure.md) | Silent failure auto-starting `ollama serve` when the binary is missing | **Live app run** |
+| [BUG-05](bug-reports/BUG-05-global-shared-pipeline-state.md) | Backend state is a global singleton, not per browser session | **Found via Playwright flakiness**, confirmed live |
+| [BUG-01](bug-reports/BUG-01-unhandled-ollama-connection-error.md) | Unreachable Ollama crashes UI callbacks (no try/except) | Repro script |
+| [BUG-06](bug-reports/BUG-06-csv-upload-crashes-ingestion.md) | `.csv` upload (an advertised file type) crashes ingestion | Repro against real `fitz`, **verified live** |
+| [BUG-03](bug-reports/BUG-03-vector-store-not-persisted.md) | `LocalVectorStore`/Chroma config is dead code — no persistence | Static (grep-confirmed dead code), **verified live** |
+| [BUG-07](bug-reports/BUG-07-openai-model-missing-api-key-unhandled-crash.md) | Custom-typed OpenAI model + missing `OPENAI_API_KEY` crashes chat with unhandled `AuthenticationError` | **Live app run** |
 
 ## Environment notes
 
 This dev machine has no Ollama installed — that gap itself became evidence
-for BUG-05 and BUG-02, and is why `ai-eval/prompt_regression.py` and some
+for BUG-04 and BUG-01, and is why `ai-eval/prompt_regression.py` and some
 model-pull test cases are documented rather than executed. Where a live LLM
 was unavailable, retrieval-only and client-side-validation paths were used
 instead so findings stayed real rather than hypothetical.
