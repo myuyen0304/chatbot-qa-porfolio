@@ -1,0 +1,3 @@
+[submodule "rag-chatbot"]
+	path = rag-chatbot
+	url = https://github.com/myuyen0304/rag-chatbot.git
