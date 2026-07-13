@@ -1,0 +1,15 @@
+{
+  "name": "rag-chatbot-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "description": "Playwright smoke/regression suite for the Local RAG Chatbot Gradio UI.",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}
