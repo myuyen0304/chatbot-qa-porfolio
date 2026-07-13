@@ -10,7 +10,7 @@ every prompt or retriever-setting change).
 
 Requires a reachable LLM (Ollama running locally, or an OpenAI model name
 + OPENAI_API_KEY). NOT executed in the environment this QA pass was done in
-(no Ollama installed here - see BUG-05/BUG-02) - written and ready to run
+(no Ollama installed here - see BUG-04/BUG-01) - written and ready to run
 once a model is available. For heavier, LLM-judged metrics (faithfulness,
 answer relevancy, context relevancy), see the project's own
 rag_chatbot/eval/__main__.py, which this script deliberately complements

@@ -9,7 +9,7 @@ narrower layers meant to sit closer to CI:
 | Layer | Script | Needs an LLM? | Status in this pass |
 |---|---|---|---|
 | Retrieval hit-rate | `retrieval_eval.py` | No (embedding model only) | **Run — results below** |
-| Answer groundedness / hallucination probe | `prompt_regression.py` | Yes (Ollama or OpenAI) | Written, not executed — no Ollama in this dev environment (see `BUG-05`) |
+| Answer groundedness / hallucination probe | `prompt_regression.py` | Yes (Ollama or OpenAI) | Written, not executed — no Ollama in this dev environment (see `BUG-04`) |
 
 ## Golden set
 
@@ -74,7 +74,7 @@ faithfulness/relevancy evaluators:
   fabricate an answer that happens not to match any decline phrase.
 
 Not run here because this dev environment has no Ollama installed (the
-harness even hit that exact gap live — see `BUG-05-silent-ollama-autostart-failure.md`).
+harness even hit that exact gap live — see `BUG-04-silent-ollama-autostart-failure.md`).
 Once Ollama (or an OpenAI key) is available, this becomes a fast, repeatable
 "did my prompt/retriever-setting change break any golden answer" regression
 gate.
