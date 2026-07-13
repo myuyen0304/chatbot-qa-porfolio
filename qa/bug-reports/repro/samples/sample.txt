@@ -1,0 +1,2 @@
+This is a plain text file.
+It should be ingestible per the UI's allowed file_types (.txt, .pdf, .csv).
