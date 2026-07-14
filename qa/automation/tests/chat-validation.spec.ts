@@ -3,39 +3,26 @@ import { test, expect } from "@playwright/test";
 /**
  * These flows are validated client-side before any Ollama/LLM call is made
  * (see rag_chatbot/ui/ui.py: _get_respone), so they are safe to automate
- * without a live Ollama server - matches TC-020 and TC-021 in
- * qa/test-cases/test-cases.csv.
+ * without a live Ollama server - matches TC-021 in qa/test-cases/test-cases.csv.
  *
- * Ordering note (see BUG-05): "selected model" is global server-side state,
- * NOT scoped to a browser session/page. Each `test()` below gets a fresh
- * Playwright page (no cookies/storage), but that does NOT isolate it from
- * other tests' effect on the shared backend pipeline. TC-020 (asserts no
- * model is selected) is therefore ordered deliberately BEFORE TC-021 (which
- * selects a model) and this file runs serially, non-parallel - reordering it
- * or parallelizing would make TC-020 flaky purely due to BUG-05, not a
- * defect in TC-020 itself. This ordering dependency is itself evidence for
- * BUG-05 and should be removed once session isolation is fixed.
+ * TC-020 (asserts NO model is selected) used to live in this file, ordered
+ * before TC-021. It was moved to tests/00-model-guard.spec.ts because
+ * "selected model" is global server-side state (see BUG-05), not scoped to
+ * a browser session/page - ordering it before TC-021 in this file wasn't
+ * enough, since OTHER spec files (e.g. known-bugs.spec.ts) also select a
+ * model and run in the same suite. See that file's comment for details.
  */
-test.describe.configure({ mode: "serial" });
-
 test.beforeEach(async ({ page }) => {
   await page.goto("/", { waitUntil: "load" });
   await page.waitForTimeout(1500);
 });
 
-test("TC-020: sending a message with no model selected shows the 'choose a model' guard", async ({ page }) => {
-  const messageBox = page.getByPlaceholder("Enter you message:");
-  await messageBox.fill("Hello, is anyone there?");
-  await messageBox.press("Enter");
-  await expect(page.getByText("You need to choose LLM model")).toBeVisible({ timeout: 5000 });
-});
-
 test("TC-021: submitting an empty message (with a model already chosen) shows the 'enter your message' guard", async ({ page }) => {
   // Finding: the model-selected check runs BEFORE the empty-message check in
   // ui.py._get_respone(), so with no model chosen an empty submit always
-  // shows "choose a model" (see TC-020 above), never this guard. A model
-  // must be selected first to exercise this specific validation in
-  // isolation. Use an OpenAI model name so no live Ollama call is triggered
+  // shows "choose a model", never this guard. A model must be selected first
+  // to exercise this specific validation in isolation. Use an OpenAI model
+  // name so no live Ollama call is triggered
   // (model.py skips the pull/exists check entirely for gpt-3.5-turbo/gpt-4).
   const modelBox = page.getByLabel("Choose Model:");
   await modelBox.click();

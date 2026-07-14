@@ -1,0 +1,30 @@
+Cơ chế hoạt động cốt lõi của Playwright
+
+1. Nó không phải "gửi HTTP request" — nó điều khiển 1 trình duyệt thật
+
+Playwright dùng giao thức CDP (Chrome DevTools Protocol) (hoặc tương đương cho Firefox/WebKit) để nói chuyện trực tiếp với engine trình duyệt — giống hệt cách DevTools trong Chrome bạn hay mở (F12) điều khiển trang. Khi bạn chạy npm test, nó:
+1. Tự mở 1 trình duyệt Chromium ẩn (headless, trừ khi cấu hình headless: false).
+2. Điều hướng tới URL app (localhost:7860 trong trường hợp này).
+3. Thực thi các lệnh test (click, type, đọc DOM...) y như tay người bấm thật.
+
+2. Locator (getByText, getByTestId...) không tìm 1 lần — nó là "công thức tìm"
+
+Điểm khác biệt lớn so với Selenium đời cũ: page.getByText(...) không trả về phần tử ngay lập tức, nó trả về 1 locator — một mô tả "cách tìm phần tử này". Mỗi khi bạn gọi .click()/.toBeVisible(), Playwright tìm lại từ đầu tại đúng thời điểm đó trên DOM hiện tại.
+Đây là lý do:
+- Test không bị vỡ khi DOM re-render (React/Gradio cập nhật liên tục) — vì nó luôn tìm lại, không cầm 1 reference cũ.
+- Nếu locator khớp 2 phần tử (như lỗi smoke.spec.ts của bạn) → strict mode violation, Playwright chủ động fail thay vì đoán bừa 1 trong 2.
+
+3. Auto-waiting — lý do bạn hiếm khi thấy sleep() trong test Playwright
+
+Mọi assertion như .toBeVisible(), .toContainText() đều tự retry liên tục cho tới khi đúng hoặc hết timeout (mặc định 5s, bạn thấy { timeout: 5000 } trong lỗi lúc nãy). Cơ chế: nó poll DOM mỗi vài chục ms, không phải chờ cứng 1 khoảng thời gian rồi kiểm tra 1 lần — nên vừa nhanh (pass ngay khi đúng) vừa ổn định (không fail vì render chậm hơn dự kiến 1 chút).
+
+4. Test runner + workers — vì sao repo bạn set workers: 1
+
+Playwright Test (module @playwright/test) là 1 test runner riêng: nó gom tất cả file *.spec.ts, chạy song song theo số workers cấu hình — mỗi worker là 1 process trình duyệt độc lập, không chia sẻ state với nhau. Repo này cố tình set workers: 1 (chạy tuần tự) vì backend app là global singleton (BUG-05) — nếu 2 worker chạy song song, cả 2 sẽ đá vào cùng 1 pipeline instance ở server, gây flaky ngẫu nhiên không phải do test sai.
+
+5. Trace/report — "quay phim" lại toàn bộ quá trình chạy
+
+Khi 1 test fail, Playwright tự động lưu lại:
+- test-failed-1.png — screenshot đúng lúc fail.
+- trace.zip — bản ghi timeline đầy đủ (DOM snapshot, network, console log mỗi bước) — mở bằng npx playwright show-trace trace.zip để xem lại y như tua video, rất hữu ích khi lỗi không tái hiện  được ngay trên máy bạn.
+- HTML report (show-report) — tổng hợp tất cả test trong 1 trang,  thay vì đọc terminal.

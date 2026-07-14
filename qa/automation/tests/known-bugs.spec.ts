@@ -42,3 +42,27 @@ test(
     ).toBeVisible({ timeout: 8000 });
   }
 );
+
+test(
+  "BUG-08: choosing a GLM model with no GLM_API_KEY set should show a graceful warning, not crash",
+  async ({ page }) => {
+    test.fail(
+      true,
+      "See qa/bug-reports/BUG-08-glm-model-missing-api-key-unhandled-crash.md - the missing-key check exists but is not caught, so it crashes the model dropdown's change handler instead of surfacing a warning"
+    );
+
+    // Precondition for this test: GLM_API_KEY is not set (true for this dev
+    // environment). Unlike BUG-01's Ollama model, GLM models are already in
+    // the visible dropdown choices - no custom typing needed.
+    const modelBox = page.getByLabel("Choose Model:");
+    await modelBox.click();
+    await modelBox.fill("glm-4.5");
+    await modelBox.press("Enter");
+
+    // Desired behavior once fixed: a clear, actionable warning toast naming
+    // the missing key - mirrors model.py's own ValueError message.
+    await expect(
+      page.getByText(/glm_api_key|api key/i)
+    ).toBeVisible({ timeout: 8000 });
+  }
+);

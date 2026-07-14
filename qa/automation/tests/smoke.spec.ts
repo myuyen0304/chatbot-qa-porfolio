@@ -17,7 +17,8 @@ test.beforeEach(async ({ page }) => {
 
 test("app loads and shows the welcome message", async ({ page }) => {
   await expect(page.getByText("Local RAG Chatbot")).toBeVisible();
-  await expect(page.getByText(/how can I help you today/i)).toBeVisible({ timeout: 5000 });
+   await expect(page.getByTestId("bot")).toContainText(/how can I help you today/i, { timeout: 5000 });
+
 });
 
 test("status starts as Ready!", async ({ page }) => {
